@@ -1,0 +1,46 @@
+[package]
+name = "hitechcloud-status-page-web"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "axum and actix-web integration for HiTechCloud Status Page (webhook verification, shared client)"
+repository = "https://github.com/hitechcloudvn/hitechcloud-status-page-rust-web"
+homepage = "https://developers.hitechcloud.vn/sdk"
+documentation = "https://docs.rs/hitechcloud-status-page-web"
+readme = "README.md"
+keywords = ["hitechcloud", "webhook", "axum", "actix-web", "statuspage"]
+categories = ["web-programming", "api-bindings"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# axum 0.8 extractor and layers.
+axum = ["hitechcloud-core/axum", "dep:axum"]
+# actix-web 4 extractor and app data.
+actix = ["hitechcloud-core/actix", "dep:actix-web"]
+
+[dependencies]
+hitechcloud-core = "0.1"
+hitechcloud-status-page = "0.1"
+serde_json = "1"
+axum = { version = "0.8", default-features = false, optional = true }
+actix-web = { version = "4", default-features = false, optional = true }
+
+[dev-dependencies]
+actix-web = { version = "4", default-features = false, features = ["macros"] }
+axum = { version = "0.8", default-features = false, features = ["tokio", "http1", "json"] }
+http-body-util = "0.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower = { version = "0.5", features = ["util"] }
+
+[[example]]
+name = "axum"
+path = "examples/axum.rs"
+required-features = ["axum"]
+
+[[example]]
+name = "actix"
+path = "examples/actix.rs"
+required-features = ["actix"]
