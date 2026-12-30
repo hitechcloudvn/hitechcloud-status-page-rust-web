@@ -1,10 +1,32 @@
-# HiTechCloud Status Page cho axum và actix-web
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Status Page cho Rust web: Extractor webhook HiTechCloud Status Page đã kiểm chữ ký cho axum và actix-web"></p>
 
-[English](README.md)
+# HiTechCloud Status Page cho Rust web
 
-Gói tích hợp framework web Rust cho [HiTechCloud Status Page](https://developers.hitechcloud.vn/sdk): extractor xác minh webhook cho axum 0.8 và actix-web 4, cùng client [SDK HiTechCloud Status Page](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk) dùng chung, xây trên [`hitechcloud-core`](https://github.com/hitechcloudvn/hitechcloud-rust-core).
+[English](README.md) · **Tiếng Việt**
 
-## Cài đặt (trong khi crate chưa lên crates.io)
+Crate Rust nhận webhook từ HiTechCloud Status Page. Extractor kiểm chữ ký và đọc sự kiện trước khi handler chạy, nên yêu cầu chưa kiểm không bao giờ trở thành tham số của handler. Crate còn chia sẻ một client SDK. Dành cho dịch vụ dùng axum 0.8 hoặc actix-web 4; chọn framework bằng feature của Cargo.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-status-page-rust-web-vi.pptx), [PDF](docs/presentation/hitechcloud-status-page-rust-web-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Webhook sự cố trong Rust: Extractor đã kiểm; Sự kiện có kiểu; axum và actix-web; Client dùng chung; Lỗi dạng JSON; Verifier tự tạo"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Có sự kiện → Extractor kiểm tra → Handler chạy → Yêu cầu sai bị chặn"></p>
+
+## Các crate
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-status-page-rust-web/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-status-page-rust-web/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/hitechcloud-status-page-web)](https://crates.io/crates/hitechcloud-status-page-web)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+| Crate | Vai trò |
+| --- | --- |
+| [`hitechcloud-status-page-web`](https://crates.io/crates/hitechcloud-status-page-web) | Crate này: extractor cho axum 0.8 (feature `axum`) và actix-web 4 (feature `actix`) |
+| [`hitechcloud-status-page`](https://crates.io/crates/hitechcloud-status-page) | Client API và `verify_webhook`, lấy từ [SDK HiTechCloud Status Page](https://github.com/hitechcloudvn/hitechcloud-status-page-sdk) |
+| [`hitechcloud-core`](https://crates.io/crates/hitechcloud-core) | Cấu hình chung, trait verifier và phản hồi lỗi ([kho mã](https://github.com/hitechcloudvn/hitechcloud-rust-core)) |
+
+## Cài đặt
 
 ```toml
 [dependencies]
@@ -21,6 +43,8 @@ Dùng `features = ["actix"]` cho actix-web.
 | `HITECHCLOUD_STATUS_PAGE_URL` | Địa chỉ API (mặc định `https://status-page.hitechcloud.vn`) |
 | `HITECHCLOUD_STATUS_PAGE_KEY`, `HITECHCLOUD_STATUS_PAGE_SECRET` | Thông tin xác thực API cho client dùng chung |
 | `HITECHCLOUD_STATUS_PAGE_TIMEOUT`, `HITECHCLOUD_STATUS_PAGE_MAX_RETRIES` | Thời gian chờ (giây) và số lần thử lại của client |
+
+Đọc trang trạng thái không cần khoá: để trống `_KEY` và `_SECRET`.
 
 ## axum
 
@@ -94,3 +118,7 @@ Sinh tự động bởi hitechcloud-sdk-generator từ manifest HiTechCloud Stat
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
